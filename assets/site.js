@@ -1,4 +1,4 @@
-// OffLeg — shared page behaviour: theme toggle, theme-aware icons, footer year, NewEye downloads,
+// OFFLEG — shared page behaviour: theme toggle, theme-aware icons, footer year, NewEye downloads,
 // and on the home page the departure board.
 // The saved/system theme is applied by a small inline script in each page's <head>
 // so the page never flashes the wrong colours on load.

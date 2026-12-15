@@ -1,8 +1,9 @@
-// OffLeg home page: the OffLeg line as a white architectural model, ridden by scrolling.
-// A train leaves the grey legacy track for the green OffLeg line and stops at one station per product.
+// OFFLEG home page: the OFFLEG line as a white architectural model, ridden by scrolling.
+// A train leaves the old, worn legacy track for the green OFFLEG line and stops at one station per product.
 // Without WebGL the page keeps its plain first screen; with reduced motion it shows one still frame.
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import * as THREE from './vendor/three.min.js';
+
+const { RoundedBoxGeometry } = THREE;
 
 const ride = document.querySelector('.ride');
 const canvas = ride.querySelector('.ride-canvas');
@@ -13,18 +14,20 @@ const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const PALETTES = {
-  light: { bg: 0xf2efe6, ground: 0xebe6d8, model: 0xfbf9f3, legacy: 0xbfb7a2, rail: 0x3b3a33, ink: 0x1d1c17, window: 0xf2efe6, sun: 2.4, hemi: 1.5 },
-  dark:  { bg: 0x0f0f0d, ground: 0x141411, model: 0x2b2a25, legacy: 0x3d3b33, rail: 0x77736a, ink: 0x0b0b0a, window: 0xffb42e, sun: 0.55, hemi: 0.45 }
+  light: { bg: 0xf2efe6, ground: 0xebe6d8, model: 0xfbf9f3, legacy: 0xbfb7a2, rail: 0x3b3a33, ink: 0x1d1c17, window: 0xf2efe6, sun: 2.4, hemi: 1.5,
+           rust: 0x8b5a3c, wood: 0x9c8565, gravel: 0xa9a08b, weed: 0x8f9a64 },
+  dark:  { bg: 0x0f0f0d, ground: 0x141411, model: 0x2b2a25, legacy: 0x3d3b33, rail: 0x77736a, ink: 0x0b0b0a, window: 0xffb42e, sun: 0.55, hemi: 0.45,
+           rust: 0x6e4630, wood: 0x4d4132, gravel: 0x403d35, weed: 0x4f5838 }
 };
 const SIGNAL = 0x1dc47f;
 // Station signs are always light, so they carry the dark icons.
 const STOPS = [
-  { name: 'NewEye', icon: 'icons/neweye_dark.png', colour: '#1e5743' },
   { name: 'WordRun!', icon: 'icons/wordrun.png', colour: '#2aa8d6' },
   { name: 'Foodprints', icon: 'icons/foodprints_dark.png', colour: '#e67e22' },
   { name: 'Easy Workout Logger', icon: 'icons/easyworkoutlogger.png', colour: '#9ed92c' },
   { name: 'Loonchr', icon: 'icons/loonchr_dark.png', colour: '#1b4b6e' },
-  { name: 'TheAdSpace', icon: 'icons/theadspace_dark.png', colour: '#ffd43b' }
+  { name: 'TheAdSpace', icon: 'icons/theadspace_dark.png', colour: '#ffd43b' },
+  { name: 'NewEye', icon: 'icons/neweye_dark.png', colour: '#1e5743' }
 ];
 
 let renderer;
@@ -51,7 +54,11 @@ function start() {
     signal: new THREE.MeshStandardMaterial({ color: SIGNAL, roughness: 0.8 }),
     rail: new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.3 }),
     ink: new THREE.MeshStandardMaterial({ roughness: 0.55 }),
-    window: new THREE.MeshStandardMaterial({ roughness: 0.4 })
+    window: new THREE.MeshStandardMaterial({ roughness: 0.4 }),
+    rust: new THREE.MeshStandardMaterial({ roughness: 0.95 }),
+    wood: new THREE.MeshStandardMaterial({ roughness: 1 }),
+    gravel: new THREE.MeshStandardMaterial({ roughness: 1 }),
+    weed: new THREE.MeshStandardMaterial({ roughness: 1 })
   };
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8574, 1);
@@ -66,6 +73,8 @@ function start() {
 
   // ---------- Track geometry ----------
 
+  // Seeded random numbers, so the model world is the same on every visit.
+  const rng = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const V = (x, z) => new THREE.Vector3(x, 0, z);
   const legacyPath = new THREE.LineCurve3(V(0, 60), V(0, -660));
   const branch = new THREE.CatmullRomCurve3([
@@ -95,7 +104,9 @@ function start() {
     return m;
   }
 
-  function rails(curve, segments) {
+  // The old legacy track has rusty rails and worn wooden sleepers: uneven, askew, some missing.
+  function rails(curve, segments, old = false) {
+    const wear = rng(11);
     const group = new THREE.Group();
     for (const off of [-0.72, 0.72]) {
       const pts = [];
@@ -103,19 +114,24 @@ function start() {
         const p = curve.getPointAt(i / segments), n = side(curve.getTangentAt(i / segments));
         pts.push(new THREE.Vector3(p.x + n.x * off, 0.26, p.z + n.z * off));
       }
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segments * 2, 0.09, 6), mat.rail);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segments * 2, 0.09, 6), old ? mat.rust : mat.rail);
       tube.castShadow = true;
       group.add(tube);
     }
     const length = curve.getLength(), count = Math.floor(length / 1.25);
-    const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.14, 0.34), mat.ink, count);
+    const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.14, 0.34), old ? mat.wood : mat.ink, count);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
+    let placed = 0;
     for (let i = 0; i < count; i++) {
-      const u = i / count, p = curve.getPointAt(u), t = curve.getTangentAt(u);
-      q.setFromAxisAngle(up, Math.atan2(t.x, t.z));
-      m.compose(new THREE.Vector3(p.x, 0.1, p.z), q, s);
-      sleepers.setMatrixAt(i, m);
+      if (old && wear() < 0.1) continue;
+      const u = old ? Math.min(1, Math.max(0, (i + (wear() - 0.5) * 0.5) / count)) : i / count;
+      const p = curve.getPointAt(u), t = curve.getTangentAt(u);
+      q.setFromAxisAngle(up, Math.atan2(t.x, t.z) + (old ? (wear() - 0.5) * 0.24 : 0));
+      if (old) s.set(0.82 + wear() * 0.22, 1, 1);
+      m.compose(new THREE.Vector3(p.x, old ? 0.07 + wear() * 0.05 : 0.1, p.z), q, s);
+      sleepers.setMatrixAt(placed++, m);
     }
+    sleepers.count = placed;
     sleepers.castShadow = true; sleepers.receiveShadow = true;
     group.add(sleepers);
     return group;
@@ -127,15 +143,38 @@ function start() {
   ground.receiveShadow = true;
   scene.add(ground);
 
+  // Loose gravel along the old track, and weeds where no train has run for years.
+  function overgrowth(curve) {
+    const wear = rng(23), m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+    const scatter = (mesh, spread, y, from) => {
+      for (let i = 0; i < mesh.count; i++) {
+        let u;
+        do u = wear(); while (curve.getPointAt(u).z > from);
+        const p = curve.getPointAt(u), n = side(curve.getTangentAt(u));
+        const size = 0.6 + wear() * 0.8;
+        q.setFromAxisAngle(up, wear() * Math.PI);
+        m.compose(p.addScaledVector(n, (wear() - 0.5) * spread).setY(y * size), q, s.set(size, size, size));
+        mesh.setMatrixAt(i, m);
+      }
+      return mesh;
+    };
+    const gravel = scatter(new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.12, 0.24), mat.gravel, 1600), 3.6, 0.04, Infinity);
+    gravel.receiveShadow = true;
+    // Weeds stay past the junction, clear of the train.
+    const weeds = scatter(new THREE.InstancedMesh(new THREE.ConeGeometry(0.26, 0.9, 5), mat.weed, 320), 3.2, 0.45, -60);
+    weeds.castShadow = true;
+    return new THREE.Group().add(gravel, weeds);
+  }
+
   scene.add(ribbon(legacyPath, 3.6, 0.015, mat.legacy, 60));
-  scene.add(rails(legacyPath, 60));
+  scene.add(rails(legacyPath, 60, true));
+  scene.add(overgrowth(legacyPath));
   scene.add(ribbon(branch, 3.6, 0.03, mat.signal, 300));
   scene.add(rails(branch, 300));
 
   // ---------- The model world: paper blocks and trees, kept off the tracks ----------
 
-  let seed = 7;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rand = rng(7);
   const branchSamples = branch.getSpacedPoints(160);
   const clearOfTrack = (x, z, r) => Math.abs(x) > r + 3 && branchSamples.every((p) => Math.hypot(p.x - x, p.z - z) > r + 9);
 
@@ -313,6 +352,7 @@ function start() {
     scene.fog.color.set(p.bg);
     mat.ground.color.set(p.ground); mat.model.color.set(p.model); mat.legacy.color.set(p.legacy);
     mat.rail.color.set(p.rail); mat.ink.color.set(p.ink); mat.window.color.set(p.window);
+    mat.rust.color.set(p.rust); mat.wood.color.set(p.wood); mat.gravel.color.set(p.gravel); mat.weed.color.set(p.weed);
     mat.window.emissive.set(root.getAttribute('data-theme') === 'dark' ? p.window : 0x000000);
     mat.window.emissiveIntensity = 0.6;
     sun.intensity = p.sun; hemi.intensity = p.hemi;
