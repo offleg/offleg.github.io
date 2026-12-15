@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://offleg.com/foodprints/">
   <link rel="icon" type="image/png" href="../icons/foodprints.png">
   <link rel="apple-touch-icon" href="../icons/foodprints.png">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#09090a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0d" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OffLeg">
@@ -68,6 +68,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body class="app-foodprints">
@@ -76,7 +77,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="../" aria-label="OffLeg home">
-        <img src="../icons/offleg.png" data-logo="../icons/" alt="">
+        <img src="../icons/offleg.png" data-dark-src="../icons/offleg_light.png" alt="">
         <span>OffLeg</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -97,7 +98,7 @@
         <div>
           <p class="eyebrow">Food &amp; drink</p>
           <div class="app-title">
-            <img src="../icons/foodprints.png" alt="Foodprints icon">
+            <img src="../icons/foodprints_dark.png" data-dark-src="../icons/foodprints.png" alt="Foodprints icon">
             <h1>Foodprints: Food Memories</h1>
           </div>
           <p class="tagline">Type it, say it or scan the bill — log a meal in under 10 seconds and never lose track of what was actually worth reordering. Great food deserves to be remembered.</p>
@@ -205,7 +206,7 @@
         </div>
         <div class="more-grid">
           <a class="more-card" href="../neweye/">
-            <img src="../icons/neweye.png" alt="">
+            <img src="../icons/neweye_dark.png" data-dark-src="../icons/neweye.png" alt="">
             <div><strong>NewEye</strong><span>Every AI session about a project, in one place.</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -219,6 +220,16 @@
             <div><strong>Easy Workout Logger</strong><span>A simple gym log: weight, reps, save.</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
+          <a class="more-card" href="https://play.google.com/store/apps/details?id=com.offleg.loonchr" target="_blank" rel="noopener noreferrer">
+            <img src="../icons/loonchr_dark.png" data-dark-src="../icons/loonchr.png" alt="">
+            <div><strong>Loonchr</strong><span>One-tap themes for your Android home screen.</span></div>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="more-card" href="https://thead.space" target="_blank" rel="noopener noreferrer">
+            <img src="../icons/theadspace_dark.png" data-dark-src="../icons/theadspace.png" alt="">
+            <div><strong>TheAdSpace</strong><span>A public wall of 100 ad spaces.</span></div>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -228,7 +239,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="logo" href="../"><img src="../icons/offleg.png" data-logo="../icons/" alt=""><span>OffLeg LLP</span></a>
+          <a class="logo" href="../"><img src="../icons/offleg_light.png" alt=""><span>OffLeg LLP</span></a>
           <p>Software, off the legacy track.</p>
         </div>
         <div>
@@ -238,6 +249,8 @@
             <li><a href="../wordrun/">WordRun!</a></li>
             <li><a href="../foodprints/">Foodprints</a></li>
             <li><a href="../easyworkoutlogger/">Easy Workout Logger</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.offleg.loonchr" target="_blank" rel="noopener noreferrer">Loonchr</a></li>
+            <li><a href="https://thead.space" target="_blank" rel="noopener noreferrer">TheAdSpace</a></li>
           </ul>
         </div>
         <div>
