@@ -19,7 +19,7 @@ const PALETTES = {
   dark:  { bg: 0x0f0f0d, ground: 0x141411, model: 0x2b2a25, legacy: 0x3d3b33, rail: 0x77736a, ink: 0x0b0b0a, window: 0xffb42e, sun: 0.55, hemi: 0.45,
            rust: 0x6e4630, wood: 0x4d4132, gravel: 0x403d35, weed: 0x4f5838 }
 };
-const SIGNAL = 0x1dc47f;
+const SIGNAL = 0x19c37d;
 // Station signs are always light, so they carry the dark icons.
 const STOPS = [
   { name: 'WordRun!', icon: 'icons/wordrun.png', colour: '#2aa8d6' },
@@ -213,8 +213,8 @@ function start() {
     g.save(); g.beginPath(); g.roundRect(68, 54, 180, 180, 40); g.clip(); g.drawImage(image, 68, 54, 180, 180); g.restore();
     g.fillStyle = '#5a564b'; g.font = '44px "Departure Mono"'; g.fillText('Stop ' + (index + 1), 290, 110);
     g.fillStyle = '#17160f';
-    let size = 104; g.font = `500 ${size}px Newsreader`;
-    while (g.measureText(stop.name).width > 690 && size > 40) { size -= 4; g.font = `500 ${size}px Newsreader`; }
+    let size = 104; g.font = `500 ${size}px Sora`;
+    while (g.measureText(stop.name).width > 690 && size > 40) { size -= 4; g.font = `500 ${size}px Sora`; }
     g.fillText(stop.name, 286, 210);
     const texture = new THREE.CanvasTexture(c);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -225,7 +225,7 @@ function start() {
   const loadImage = (src) => new Promise((resolve) => { const i = new Image(); i.onload = () => resolve(i); i.src = src; });
 
   async function buildStations() {
-    await Promise.all([document.fonts.load('500 100px Newsreader'), document.fonts.load('44px "Departure Mono"')]);
+    await Promise.all([document.fonts.load('500 100px Sora'), document.fonts.load('44px "Departure Mono"')]);
     const images = await Promise.all(STOPS.map((s) => loadImage(s.icon)));
     STOPS.forEach((stop, i) => {
       const u = stationAt[i] / routeLength, p = route.getPointAt(u), t = route.getTangentAt(u), n = side(t);
@@ -271,7 +271,7 @@ function start() {
     const c = document.createElement('canvas');
     c.width = 512; c.height = 112;
     const g = c.getContext('2d');
-    g.fillStyle = '#1dc47f'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#19c37d'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = '#17160f'; g.font = '64px "Departure Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('AIngine', c.width / 2, c.height / 2 + 4);
     const texture = new THREE.CanvasTexture(c);

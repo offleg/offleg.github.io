@@ -1,13 +1,12 @@
 /* OFFLEG — shared styles. The site is drawn as a transit line: each product is a stop with its own line colour. */
 
-@font-face { font-family: "Newsreader"; src: url("fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sora"; src: url("fonts/sora.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Departure Mono"; src: url("fonts/departure-mono.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-text: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-board: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --paper: #f2efe6;
@@ -16,8 +15,9 @@
   --ink-soft: #5a564b;
   --rule: #cdc6b3;
   --legacy: #b7b09e;
-  --signal: #1dc47f;
-  --signal-ink: #0b6e44;
+  --signal: #19c37d;
+  --signal-ink: #107b4f;
+  --signal-large: #149c64;
   --board: #121210;
   --board-edge: #2a2924;
   --board-text: #ffb42e;
@@ -40,7 +40,8 @@
   --ink-soft: #a39e90;
   --rule: #34322b;
   --legacy: #4a473e;
-  --signal-ink: #4fdc9f;
+  --signal-ink: var(--signal);
+  --signal-large: var(--signal);
   --board: #050504;
   --board-edge: #2e2c26;
   --on-ink: #0f0f0d;
@@ -149,7 +150,7 @@ a { color: inherit; }
 
 .about-label { margin-bottom: 1.5rem; }
 .manifesto { font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; max-width: 54rem; margin-bottom: 4rem; }
-.manifesto em { color: var(--signal-ink); }
+.manifesto em { color: var(--signal-large); }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
 .value { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
 .value h3 { font-size: 1.5rem; font-weight: 500; margin: 0.5rem 0; }
@@ -220,10 +221,10 @@ a { color: inherit; }
 .more-card .arrow { display: none; }
 
 /* NewEye downloads: one card per computer. */
-.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .dl-card { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.25rem; border: 1px solid var(--rule); border-top: 6px solid var(--line); border-radius: var(--radius); }
 .dl-card h3 { font-size: 1.25rem; font-weight: 500; }
-.dl-card .btn { margin-top: auto; justify-content: center; }
+.dl-card .btn { margin-top: auto; justify-content: center; padding-inline: 0.75rem; white-space: nowrap; }
 .small { font-family: var(--font-board); font-size: 0.875rem; color: var(--ink-soft); }
 .dl-card .small { margin-bottom: 0.75rem; }
 .dl-version { margin-top: 1rem; font-size: 1rem; color: var(--ink-soft); }
@@ -237,7 +238,7 @@ a { color: inherit; }
 .ride-canvas, .ride-captions, .ride-end, .ride-hint { display: none; }
 .ride-intro { position: relative; z-index: 2; min-height: calc(100svh - 4.25rem); display: flex; flex-direction: column; justify-content: center; padding-block: 3rem; }
 .ride-intro h1 { font-size: clamp(3.25rem, 7.2vw, 6.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.035em; max-width: 9.5em; margin-bottom: 1.5rem; }
-.ride-intro h1 .off { color: var(--signal-ink); }
+.ride-intro h1 .off { color: var(--signal-large); }
 .ride-intro .intro { font-size: 1.375rem; color: var(--ink-soft); max-width: 24rem; margin-bottom: 2rem; }
 
 .ride-on .ride-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
