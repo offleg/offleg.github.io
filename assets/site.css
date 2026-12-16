@@ -48,13 +48,13 @@
 }
 
 /* Each app owns a line colour, as on a transit map. */
-.app-neweye     { --line: #1e5743; --line-ink: #1e5743; }
+.app-neweye     { --line: #8f6540; --line-ink: #84593a; }
 .app-wordrun    { --line: #2aa8d6; --line-ink: #136f91; }
 .app-foodprints { --line: #e67e22; --line-ink: #a4520c; }
 .app-ewl        { --line: #9ed92c; --line-ink: #4d7310; }
 .app-loonchr    { --line: #1b4b6e; --line-ink: #1b4b6e; }
 .app-theadspace { --line: #ffd43b; --line-ink: #806400; }
-[data-theme="dark"] .app-neweye     { --line: #3f9b78; --line-ink: #6cc7a2; }
+[data-theme="dark"] .app-neweye     { --line: #ad7650; --line-ink: #c48d62; }
 [data-theme="dark"] .app-wordrun    { --line-ink: #6fcbec; }
 [data-theme="dark"] .app-foodprints { --line-ink: #f3a25a; }
 [data-theme="dark"] .app-ewl        { --line: #b9ff3a; --line-ink: #b9ff3a; }

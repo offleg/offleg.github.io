@@ -27,7 +27,7 @@ const STOPS = [
   { name: 'Easy Workout Logger', icon: 'icons/easyworkoutlogger.png', colour: '#9ed92c' },
   { name: 'Loonchr', icon: 'icons/loonchr_dark.png', colour: '#1b4b6e' },
   { name: 'TheAdSpace', icon: 'icons/theadspace_dark.png', colour: '#ffd43b' },
-  { name: 'NewEye', icon: 'icons/neweye_dark.png', colour: '#1e5743' }
+  { name: 'NewEye', icon: 'icons/neweye_dark.png', colour: '#8f6540' }
 ];
 
 let renderer;
