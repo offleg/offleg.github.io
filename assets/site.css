@@ -221,6 +221,23 @@ a { color: inherit; }
 .more-card span { font-size: 1rem; color: var(--ink-soft); }
 .more-card .arrow { display: none; }
 
+/* Guide pages: one column of reading text, with an optional comparison table. */
+.article { max-width: 44rem; }
+.article h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+.article h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; margin: 3rem 0 0.75rem; }
+.article p, .article ul, .article ol, .article .table-scroll { margin-bottom: 1rem; }
+.article ul, .article ol { padding-left: 1.5rem; }
+.article li { margin-bottom: 0.375rem; }
+.article .lede { font-size: 1.25rem; color: var(--ink-soft); }
+.article .small { margin-bottom: 2rem; }
+.article a { color: var(--line-ink); text-underline-offset: 4px; }
+.article .store-links { margin: 2rem 0 1.5rem; }
+.table-scroll { overflow-x: auto; }
+.article table { width: 100%; min-width: 22rem; border-collapse: collapse; font-size: 1rem; }
+.article th, .article td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.article thead th { font-weight: 500; border-bottom: 2px solid var(--ink); }
+.article tbody th { font-weight: 500; width: 26%; }
+
 /* NewEye downloads: one card per computer. */
 .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .dl-card { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.25rem; border: 1px solid var(--rule); border-top: 6px solid var(--line); border-radius: var(--radius); }

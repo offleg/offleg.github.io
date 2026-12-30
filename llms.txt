@@ -1,0 +1,42 @@
+# OFFLEG
+
+> OFFLEG LLP makes small, focused software: WordRun!, Foodprints, Easy Workout Logger, Loonchr, TheAdSpace and NewEye. Every app is free to download. Contact: contact@offleg.com
+
+Facts on this page were last checked on 2026-12-30.
+
+## Foodprints: Restaurant Diary
+
+Foodprints is a free restaurant diary and dish rating app for iPhone and Android, made by OFFLEG LLP. You save each dish you eat with stars and a "would you order it again" answer, and find it later by dish or restaurant. It does not count calories.
+
+- Full name: Foodprints: Restaurant Diary. Short name: Foodprints.
+- Category: Food & Drink. A restaurant diary, dish rating app and food journal for taste.
+- Price: free. No paid plan as of December 2026.
+- Phones: iPhone (App Store) and Android (Google Play).
+- Save a dish in three ways: type it, say it, or scan the restaurant bill. Scanning fills in the dish names, the prices and the restaurant name, and needs the internet.
+- Each dish gets its own stars (half-star steps up to 5) and a "would you order it again" answer: Yes, Maybe or No. A restaurant rating is optional.
+- Optional for each dish: a note, the price, up to 3 photos, quick tags, and a favorite mark.
+- A meal can be at a restaurant, at home or somewhere else.
+- A restaurant's page lists "Dishes you had here", best-rated first.
+- Search by dish or restaurant.
+- Sign-in is needed: Google, Apple, or a code sent to a mobile number. A typed meal is saved on the phone first and backed up when online.
+- Privacy: notes, photos, prices and exact dates are never public. A review of a restaurant dish (dish, restaurant, stars, "order again" answer, public comment, month) is public by default under a name the person chooses, and one switch makes it private.
+- Private sharing: one link lets up to 5 people look at your food memories for 7 days.
+- Not included: calorie or macro counting, diet goals, symptom tracking, a friends feed, followers, likes, food delivery.
+- Not the same as other apps named Foodprint or FoodPrints. This one is published by OFFLEG LLP; Android package com.companyish.foodprints, App Store id 6780929248.
+
+- [Foodprints](https://offleg.com/foodprints/): what it is, how it works, questions and answers
+- [A food diary without calorie counting](https://offleg.com/foodprints/food-diary-without-calories/): what Foodprints records and what it leaves out
+- [How to remember what you ordered at a restaurant](https://offleg.com/foodprints/remember-what-you-ordered/): four ways compared
+- [Foodprints vs Beli](https://offleg.com/foodprints/vs-beli/): dish ratings compared with ranked restaurant lists
+- [App Store](https://apps.apple.com/app/id6780929248)
+- [Google Play](https://play.google.com/store/apps/details?id=com.companyish.foodprints)
+- [Privacy policy](https://privacypolicy.offleg.com/foodprints)
+
+## Other OFFLEG products
+
+- [WordRun!](https://offleg.com/wordrun/): the real-time multiplayer word game. iOS and Android. Free to play, with optional paid subscriptions.
+- [Easy Workout Logger](https://offleg.com/easyworkoutlogger/): a simple gym log. iPhone, iPad and Android. Free.
+- [Loonchr](https://play.google.com/store/apps/details?id=com.offleg.loonchr): an Android launcher with icons and themes that apply with 1 tap. Free, with optional in-app purchases.
+- [TheAdSpace](https://thead.space): a public wall of 100 ad posters with real statistics. Free to browse.
+- [NewEye](https://offleg.com/neweye/): every AI session for every project, in one place. Mac, Windows and Linux. Free.
+- [Services](https://offleg.com/services/): apps and websites built for clients.
