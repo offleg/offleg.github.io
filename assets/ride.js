@@ -202,18 +202,17 @@ function start() {
   const switchLength = 60;
   const stationAt = [0.16, 0.31, 0.46, 0.61, 0.76, 0.91].map((u) => switchLength + u * branch.getLength());
 
-  function signTexture(stop, index, image) {
+  function signTexture(stop, image) {
     const c = document.createElement('canvas');
     c.width = 1024; c.height = 288;
     const g = c.getContext('2d');
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = stop.colour; g.fillRect(0, 0, 28, c.height);
     g.save(); g.beginPath(); g.roundRect(68, 54, 180, 180, 40); g.clip(); g.drawImage(image, 68, 54, 180, 180); g.restore();
-    g.fillStyle = '#4d5654'; g.font = '44px "Departure Mono"'; g.fillText('Stop ' + (index + 1), 290, 110);
     g.fillStyle = '#101413';
     let size = 104; g.font = `500 ${size}px Sora`;
     while (g.measureText(stop.name).width > 690 && size > 40) { size -= 4; g.font = `500 ${size}px Sora`; }
-    g.fillText(stop.name, 286, 210);
+    g.textBaseline = 'middle'; g.fillText(stop.name, 286, 150);
     const texture = new THREE.CanvasTexture(c);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
@@ -223,7 +222,7 @@ function start() {
   const loadImage = (src) => new Promise((resolve) => { const i = new Image(); i.onload = () => resolve(i); i.src = src; });
 
   async function buildStations() {
-    await Promise.all([document.fonts.load('500 100px Sora'), document.fonts.load('44px "Departure Mono"')]);
+    await Promise.all([document.fonts.load('500 100px Sora'), document.fonts.load('64px "Departure Mono"')]);
     const images = await Promise.all(STOPS.map((s) => loadImage(s.icon)));
     STOPS.forEach((stop, i) => {
       const u = stationAt[i] / routeLength, p = route.getPointAt(u), t = route.getTangentAt(u), n = side(t);
@@ -240,7 +239,7 @@ function start() {
         pole.castShadow = true;
         scene.add(pole);
       }
-      const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTexture(stop, i, images[i]), fog: true }));
+      const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTexture(stop, images[i]), fog: true }));
       sign.scale.set(7.2, 2.03, 1);
       sign.position.set(base.x - n.x * 0.9, 5.4, base.z - n.z * 0.9);
       scene.add(platform, edge, sign);

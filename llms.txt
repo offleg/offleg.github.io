@@ -1,6 +1,6 @@
 # OFFLEG
 
-> OFFLEG LLP makes small, focused software: WordRun!, Foodprints, Easy Workout Logger, Loonchr, TheAdSpace and NewEye. Every app is free to download. Contact: contact@offleg.com
+> OFFLEG LLP is a software studio. It builds websites, online shops, apps, automation and custom software for businesses. It is also the studio behind WordRun!, Foodprints, Easy Workout Logger, Loonchr, TheAdSpace and NewEye. Every app is free to download. Contact: contact@offleg.com
 
 Facts on this page were last checked on 2026-12-30.
 
@@ -39,6 +39,21 @@ Foodprints is a free restaurant diary and dish rating app for iPhone and Android
 - [Loonchr](https://play.google.com/store/apps/details?id=com.offleg.loonchr): an Android launcher with icons and themes that apply with 1 tap. Free, with optional in-app purchases.
 - [TheAdSpace](https://thead.space): a public wall of 100 ad posters with real statistics. Free to browse.
 - [NewEye](https://offleg.com/neweye/): every AI session for every project, in one place. Mac, Windows and Linux. Free.
-- [Services](https://offleg.com/services/): apps and websites built for clients.
+- [Claude Code history](https://offleg.com/neweye/claude-code-history/): where it is stored, how to search it, and how to stop it being deleted after 30 days.
+
+## Services for businesses and founders
+
+- [All services](https://offleg.com/services/): what OFFLEG builds, how a project runs, and questions and answers.
+- [Websites](https://offleg.com/services/website-development/): business websites, landing pages, redesigns, booking sites and maintenance.
+- [Online shops](https://offleg.com/services/online-store/): catalogue, checkout, UPI and card payments, and what India's e-commerce rules ask a shop to show.
+- [Apps](https://offleg.com/services/app-development/): iPhone, Android, web and desktop apps, and first versions for startups.
+- [WhatsApp automation](https://offleg.com/services/whatsapp-automation/): what is free, what Meta charges for, and its rules, read on 2027-01-02.
+- [Business automation](https://offleg.com/services/business-automation/): sheets, invoices, enquiries, reminders, reports and website chatbots.
+- [Custom software](https://offleg.com/services/custom-software/): billing, stock, CRM, bookings, dashboards and customer portals.
 - [How to choose an app developer in 2027](https://offleg.com/services/choosing-an-app-developer/): ten questions to ask, and the App Store and Google Play fees and rules, read on 2027-01-02.
-- Sample websites with made-up businesses: [cake shop](https://cakes.demos.offleg.com), [glasses shop](https://opticals.demos.offleg.com), [jewellery shop](https://jewellery.demos.offleg.com), [dental clinic](https://dental.demos.offleg.com).
+- [Dental clinic website](https://offleg.com/services/dental-clinic-website/): what to include, and what India's dental rules allow on a clinic's site.
+- [Jewellery website design](https://offleg.com/services/jewellery-website-design/): what to show for each piece, and how to explain the hallmark.
+- [Cake shop and bakery website](https://offleg.com/services/cake-shop-website/): menus, eggless choices, custom orders and the FSSAI number.
+- [Optical shop website design](https://offleg.com/services/optical-shop-website/): filters, frame sizes, lenses in plain words and check-up booking.
+- [Boutique website design](https://offleg.com/services/boutique-website-design/): fabric, fit, care, outfits and WhatsApp orders.
+- Sample websites with made-up businesses: [boutique](https://boutique.demos.offleg.com), [cake shop](https://cakes.demos.offleg.com), [glasses shop](https://opticals.demos.offleg.com), [jewellery shop](https://jewellery.demos.offleg.com), [dental clinic](https://dental.demos.offleg.com).
