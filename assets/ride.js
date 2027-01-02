@@ -1,5 +1,5 @@
-// OFFLEG home page: the OFFLEG line as a white architectural model, ridden by scrolling.
-// A train leaves the old, worn legacy track for the green OFFLEG line and stops at one station per product.
+// OFFLEG home page: the OFFLEG line as a model railway, ridden by scrolling.
+// A train leaves the old, worn legacy track for the green OFFLEG line and passes one station per product.
 // Without WebGL the page keeps its plain first screen; with reduced motion it shows one still frame.
 import * as THREE from './vendor/three.min.js';
 
@@ -8,16 +8,14 @@ const { RoundedBoxGeometry } = THREE;
 const ride = document.querySelector('.ride');
 const canvas = ride.querySelector('.ride-canvas');
 const intro = ride.querySelector('.ride-intro');
-const captions = [...ride.querySelectorAll('.ride-captions li')];
-const ending = ride.querySelector('.ride-end');
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const PALETTES = {
-  light: { bg: 0xf2efe6, ground: 0xebe6d8, model: 0xfbf9f3, legacy: 0xbfb7a2, rail: 0x3b3a33, ink: 0x1d1c17, window: 0xf2efe6, sun: 2.4, hemi: 1.5,
-           rust: 0x8b5a3c, wood: 0x9c8565, gravel: 0xa9a08b, weed: 0x8f9a64 },
-  dark:  { bg: 0x0f0f0d, ground: 0x141411, model: 0x2b2a25, legacy: 0x3d3b33, rail: 0x77736a, ink: 0x0b0b0a, window: 0xffb42e, sun: 0.55, hemi: 0.45,
-           rust: 0x6e4630, wood: 0x4d4132, gravel: 0x403d35, weed: 0x4f5838 }
+  light: { bg: 0xffffff, ground: 0xe3eaea, model: 0xffffff, tree: 0x2f8f5f, legacy: 0xc3c9c6, rail: 0x3a4240, ink: 0x15191a, window: 0xe6f2ee, sun: 2.4, hemi: 1.7,
+           rust: 0x9a5a38, wood: 0x8d7a62, gravel: 0xa3aaa7, weed: 0x7d9a5e },
+  dark:  { bg: 0x0d0f0f, ground: 0x141817, model: 0x2a302f, tree: 0x1d4a35, legacy: 0x343a38, rail: 0x6f7876, ink: 0x0b0d0d, window: 0xffd98a, sun: 0.6, hemi: 0.5,
+           rust: 0x6e4630, wood: 0x463d32, gravel: 0x3a403e, weed: 0x3f5232 }
 };
 const SIGNAL = 0x19c37d;
 // Station signs are always light, so they carry the dark icons.
@@ -50,6 +48,7 @@ function start() {
   const mat = {
     ground: new THREE.MeshStandardMaterial({ roughness: 1 }),
     model: new THREE.MeshStandardMaterial({ roughness: 0.92 }),
+    tree: new THREE.MeshStandardMaterial({ roughness: 1 }),
     legacy: new THREE.MeshStandardMaterial({ roughness: 1 }),
     signal: new THREE.MeshStandardMaterial({ color: SIGNAL, roughness: 0.8 }),
     rail: new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.3 }),
@@ -61,8 +60,8 @@ function start() {
     weed: new THREE.MeshStandardMaterial({ roughness: 1 })
   };
 
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8574, 1);
-  const sun = new THREE.DirectionalLight(0xfff4e0, 2);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9490, 1);
+  const sun = new THREE.DirectionalLight(0xffffff, 2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = -60; sun.shadow.camera.right = 60;
@@ -76,11 +75,10 @@ function start() {
   // Seeded random numbers, so the model world is the same on every visit.
   const rng = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const V = (x, z) => new THREE.Vector3(x, 0, z);
-  const legacyPath = new THREE.LineCurve3(V(0, 60), V(0, -660));
+  const legacyPath = new THREE.LineCurve3(V(0, 60), V(0, -440));
   const branch = new THREE.CatmullRomCurve3([
     V(0, -20), V(0, -32), V(3, -50), V(11, -70), V(20, -94), V(25, -124),
-    V(24, -160), V(18, -196), V(21, -232), V(30, -264), V(34, -300), V(33, -340),
-    V(28, -376), V(20, -410), V(18, -446), V(22, -480)
+    V(24, -160), V(18, -196), V(21, -232), V(28, -262)
   ], false, 'catmullrom', 0.5);
   const route = new THREE.CurvePath();
   route.add(new THREE.LineCurve3(V(0, 40), V(0, -20)));
@@ -178,8 +176,8 @@ function start() {
   const branchSamples = branch.getSpacedPoints(160);
   const clearOfTrack = (x, z, r) => Math.abs(x) > r + 3 && branchSamples.every((p) => Math.hypot(p.x - x, p.z - z) > r + 9);
 
-  for (let i = 0; i < 320; i++) {
-    const x = -90 + rand() * 190, z = 50 - rand() * 640;
+  for (let i = 0; i < 250; i++) {
+    const x = -90 + rand() * 190, z = 50 - rand() * 470;
     if (rand() < 0.45) {
       const w = 3 + rand() * 6, d = 3 + rand() * 6, h = 1.5 + rand() * (Math.abs(x) > 40 ? 12 : 6);
       if (!clearOfTrack(x, z, Math.max(w, d) / 1.4)) continue;
@@ -191,7 +189,7 @@ function start() {
     } else {
       const r = 0.9 + rand() * 0.9, h = 3 + rand() * 3.5;
       if (!clearOfTrack(x, z, r)) continue;
-      const tree = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat.model);
+      const tree = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mat.tree);
       tree.position.set(x, h / 2, z);
       tree.castShadow = tree.receiveShadow = true;
       scene.add(tree);
@@ -202,17 +200,17 @@ function start() {
 
   const routeLength = route.getLength();
   const switchLength = 60;
-  const stationAt = [0.17, 0.32, 0.47, 0.62, 0.77, 0.92].map((u) => switchLength + u * branch.getLength());
+  const stationAt = [0.16, 0.31, 0.46, 0.61, 0.76, 0.91].map((u) => switchLength + u * branch.getLength());
 
   function signTexture(stop, index, image) {
     const c = document.createElement('canvas');
     c.width = 1024; c.height = 288;
     const g = c.getContext('2d');
-    g.fillStyle = '#fbf9f3'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = stop.colour; g.fillRect(0, 0, 28, c.height);
     g.save(); g.beginPath(); g.roundRect(68, 54, 180, 180, 40); g.clip(); g.drawImage(image, 68, 54, 180, 180); g.restore();
-    g.fillStyle = '#5a564b'; g.font = '44px "Departure Mono"'; g.fillText('Stop ' + (index + 1), 290, 110);
-    g.fillStyle = '#17160f';
+    g.fillStyle = '#4d5654'; g.font = '44px "Departure Mono"'; g.fillText('Stop ' + (index + 1), 290, 110);
+    g.fillStyle = '#101413';
     let size = 104; g.font = `500 ${size}px Sora`;
     while (g.measureText(stop.name).width > 690 && size > 40) { size -= 4; g.font = `500 ${size}px Sora`; }
     g.fillText(stop.name, 286, 210);
@@ -272,7 +270,7 @@ function start() {
     c.width = 512; c.height = 112;
     const g = c.getContext('2d');
     g.fillStyle = '#19c37d'; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = '#17160f'; g.font = '64px "Departure Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#101413'; g.font = '64px "Departure Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('AIngine', c.width / 2, c.height / 2 + 4);
     const texture = new THREE.CanvasTexture(c);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -350,7 +348,7 @@ function start() {
     const p = PALETTES[root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'];
     scene.background = new THREE.Color(p.bg);
     scene.fog.color.set(p.bg);
-    mat.ground.color.set(p.ground); mat.model.color.set(p.model); mat.legacy.color.set(p.legacy);
+    mat.ground.color.set(p.ground); mat.model.color.set(p.model); mat.tree.color.set(p.tree); mat.legacy.color.set(p.legacy);
     mat.rail.color.set(p.rail); mat.ink.color.set(p.ink); mat.window.color.set(p.window);
     mat.rust.color.set(p.rust); mat.wood.color.set(p.wood); mat.gravel.color.set(p.gravel); mat.weed.color.set(p.weed);
     mat.window.emissive.set(root.getAttribute('data-theme') === 'dark' ? p.window : 0x000000);
@@ -383,27 +381,23 @@ function start() {
     train.forEach(([car, back]) => place(car, head - back));
 
     const u = head / routeLength, T = route.getPointAt(u), t = route.getTangentAt(u), n = side(t);
-    // Phones see less width, so their camera sits further behind the train.
+    // Upright screens see less width, so their camera sits further behind the train.
     const follow = narrow
       ? T.clone().addScaledVector(t, -24).addScaledVector(n, 9).add(new THREE.Vector3(0, 16, 0))
       : T.clone().addScaledVector(t, -19).addScaledVector(n, 16).add(new THREE.Vector3(0, 13, 0));
     const lookFollow = T.clone().addScaledVector(t, 15).addScaledVector(n, narrow ? -5 : -3);
-    const wide = new THREE.Vector3(-30, 30, 56), lookWide = new THREE.Vector3(-15, 0, -28);
-    const k = smooth(0, 0.14, p);
+    const wide = narrow ? new THREE.Vector3(-22, 32, 54) : new THREE.Vector3(-30, 30, 56);
+    const lookWide = narrow ? new THREE.Vector3(-1, 0, -16) : new THREE.Vector3(-15, 0, -28);
+    const k = smooth(0.06, 0.4, p);
     camera.position.lerpVectors(wide, follow, k).add(new THREE.Vector3(mouseX * 2.5, -mouseY * 1.5, 0));
     camera.lookAt(new THREE.Vector3().lerpVectors(lookWide, lookFollow, k));
 
     sun.position.set(T.x + 40, 70, T.z + 30);
     sun.target.position.set(T.x, 0, T.z - 10);
 
-    intro.style.opacity = String(1 - smooth(0.02, 0.1, p));
-    ride.style.setProperty('--scrim', String(1 - smooth(0.02, 0.12, p)));
-    intro.style.transform = `translateY(${-smooth(0.02, 0.1, p) * 40}px)`;
-    let active = -1;
-    stationAt.forEach((d, i) => { if (head > d - 26 && head < d + 22) active = i; });
-    if (p > 0.95) active = -1;
-    captions.forEach((c, i) => c.classList.toggle('is-active', i === active));
-    ending.classList.toggle('is-active', p > 0.95);
+    intro.style.opacity = String(1 - smooth(0.12, 0.34, p));
+    ride.style.setProperty('--scrim', String(1 - smooth(0.12, 0.36, p)));
+    intro.style.transform = `translateY(${-smooth(0.12, 0.34, p) * 40}px)`;
 
     renderer.render(scene, camera);
   }
@@ -418,7 +412,7 @@ function start() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    narrow = w < 700;
+    narrow = w <= 900;
     camera.fov = narrow ? 52 : 36;
     camera.updateProjectionMatrix();
     draw();

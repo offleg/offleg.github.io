@@ -40,3 +40,5 @@ Foodprints is a free restaurant diary and dish rating app for iPhone and Android
 - [TheAdSpace](https://thead.space): a public wall of 100 ad posters with real statistics. Free to browse.
 - [NewEye](https://offleg.com/neweye/): every AI session for every project, in one place. Mac, Windows and Linux. Free.
 - [Services](https://offleg.com/services/): apps and websites built for clients.
+- [How to choose an app developer in 2027](https://offleg.com/services/choosing-an-app-developer/): ten questions to ask, and the App Store and Google Play fees and rules, read on 2027-01-02.
+- Sample websites with made-up businesses: [cake shop](https://cakes.demos.offleg.com), [glasses shop](https://opticals.demos.offleg.com), [jewellery shop](https://jewellery.demos.offleg.com), [dental clinic](https://dental.demos.offleg.com).

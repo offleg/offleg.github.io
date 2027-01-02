@@ -1,4 +1,22 @@
+# Every search engine and AI tool may read this site.
 User-agent: *
+Allow: /
+
+# Google Search and Gemini
+User-agent: Googlebot
+User-agent: Google-Extended
+# ChatGPT
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+# Claude
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+# Meta AI
+User-agent: meta-webindexer
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
 Allow: /
 
 Sitemap: https://offleg.com/sitemap.xml
